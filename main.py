@@ -16,9 +16,14 @@ EXCUSE = (
 
 
 def emit(text: str) -> None:
-    """Check the excuse against the gate, then write it out."""
+    """Check the excuse against the gate, then write it out.
+
+    Length is measured in characters (the gate's unit), and the
+    directory is created first so a fresh /output cannot crash us.
+    """
     assert text == text.strip() and text, "no blank or padded entries"
-    assert "\n" not in text, "one line only"
+    assert "\n" not in text and "\r" not in text and "\t" not in text, "one line only"
+    assert text[-1] in ".!?", "finish the excuse like a sentence"
     assert len(text) <= MAX_LENGTH, f"{len(text)} chars, limit {MAX_LENGTH}"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
